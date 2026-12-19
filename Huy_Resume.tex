@@ -66,7 +66,7 @@
     -1pt
 }{
     % top space:
-    0.3 cm
+    0.2 cm
 }{
     % bottom space:
     0.2 cm
@@ -130,7 +130,7 @@
         \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
         \LenToUnit{\paperheight-1.0 cm}
     ){\vtop{{\null}\makebox[0pt][c]{
-        \small\color{gray}\textit{Last updated in October 2026}\hspace{\widthof{Last updated in October 2026}}
+        \small\color{gray}\textit{Last updated in December 2026}\hspace{\widthof{Last updated in December 2026}}
     }}}%
   }%
 }%
@@ -142,6 +142,7 @@
 \renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
 
 
+\raggedbottom
 \begin{document}
     \newcommand{\AND}{\unskip
         \cleaders\copy\ANDbox\hskip\wd\ANDbox
@@ -186,7 +187,7 @@
     \section{Research Summary}
 
         \begin{onecolentry}
-            Ph.D. researcher specializing in the systems-level architecture and distributed acceleration of Large Language Models (LLMs). My work focuses on pushing the physical limits of hardware utilization, from bare-metal CUDA/Cutlass kernel engineering, to designing topology-aware 5D parallel training engines. I build the underlying computational and cross-GPU interconnect infrastructure required to eliminate network bubbles and compute bottlenecks at massive scale.
+            Ph.D. researcher working on GPU kernels and the ML compilers that generate them. I write high-performance LLM kernels in CUDA, Cutlass CuTe and Triton, and build compiler passes in MLIR and Triton, grounded in classical program analysis (dataflow, SSA, dominance, loop optimization).
         \end{onecolentry}
 
         \vspace{0.2 cm}
@@ -194,19 +195,31 @@
     \section{Domain Expertise \& Technologies}
 
         \begin{onecolentry}
-            \textbf{Languages \& Frameworks:} C/C++, Python, CUDA, Triton, PTX, PyTorch, Cutlass CuTe, CuTeDSL, NCCL, MPI
+            \textbf{Languages \& Frameworks:} C/C++, Python, CUDA, PTX, Triton, Gluon, CuTe/CuTeDSL, MLIR/TableGen, PyTorch
         \end{onecolentry}
 
         \vspace{0.2 cm}
 
         \begin{onecolentry}
-            \textbf{GPU Programming \& Architecture:} Asynchronous Pipelining, Persistent Kernels, Warp Specialization, Memory Coalescing, NVIDIA Hopper (TMA, WGMMA), NVIDIA Ampere
+            \textbf{Compilers:} MLIR (dialects, rewrite patterns, dialect conversion, dataflow analysis), LLVM IR, NVVM/NVPTX, Triton internals (TTIR/TTGIR, layouts, pipelining), lit/FileCheck
         \end{onecolentry}
 
         \vspace{0.2 cm}
 
         \begin{onecolentry}
-            \textbf{Distributed Systems:} 5D Parallelism (DP, TP, PP, CP, EP), Customizing Collective Optimization (\texttt{all\_reduce}, \texttt{all\_to\_all}, ...)
+            \textbf{Program Analysis \& Optimization:} Dataflow analysis, SSA, dominance, loop optimization (LICM), DCE
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{onecolentry}
+            \textbf{GPU Programming \& Architecture:} Async pipelining, persistent kernels, warp specialization, NVIDIA Hopper (TMA, WGMMA), Ampere
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{onecolentry}
+            \textbf{Other:} Distributed LLM training (DP/TP/PP/CP/EP, NCCL)
         \end{onecolentry}
 
     \section{Education}
@@ -224,7 +237,6 @@
         \begin{onecolentry}
             \begin{highlights}
                 \item GPA: 4.16/4.0, Excellent Degree
-                \item Research Topic: Efficient LLMs
                 \item Supervisor: Assoc. Prof. Thien Huu Nguyen, \mbox{\hrefWithoutArrow{mailto:thienn@uoregon.edu}{\color{black}thienn@uoregon.edu}}
             \end{highlights}
         \end{onecolentry}
@@ -257,7 +269,7 @@
         \vspace{0.10 cm}
         \begin{onecolentry}
             \begin{highlights}
-                \item Accelerated parallel speculative decoding for Large Language Model (LLM) inference.
+                \item Designed \textbf{Wavefront} (\href{https://arxiv.org/abs/2611.31638}{arXiv 2026}), a speculative-decoding drafter that replaces the full LM head with a low-rank base and refines the draft block with parallel Jacobi passes. Captured the draft step as a single CUDA graph in vLLM with fused kernels, improving throughput by up to 28.9\% over DFlash on Qwen3-8B.
             \end{highlights}
         \end{onecolentry}
 
@@ -272,8 +284,7 @@
         \vspace{0.10 cm}
         \begin{onecolentry}
             \begin{highlights}
-                \item Engineered and optimized "Megakernels" on NVIDIA GPUs to accelerate Large Language Model (LLM) inference and reduce memory-bound latency.
-                \item Designed low-level scheduling methods and custom fused operators using CUDA/Triton, maximizing hardware utilization and minimizing kernel launch overhead.
+                \item Engineered "Megakernels" for LLM inference on NVIDIA GPUs: fused operators and low-level scheduling in CUDA/Triton that cut memory-bound latency and kernel launch overhead.
             \end{highlights}
         \end{onecolentry}
 
@@ -289,16 +300,16 @@
         \vspace{0.10 cm}
         \begin{onecolentry}
             \begin{highlights}
-                \item Supervisors:
-                    \begin{itemize}
-                        \item Asst. Prof. Luu Anh Tuan, \mbox{\hrefWithoutArrow{mailto:anhtuan.luu@ntu.edu.sg}{\color{black}anhtuan.luu@ntu.edu.sg}}
-                        \item Assoc. Prof. Thien Huu Nguyen, \mbox{\hrefWithoutArrow{mailto:thienn@uoregon.edu}{\color{black}thienn@uoregon.edu}}
-                    \end{itemize}
-                \item Projects:
-                    \begin{itemize}
-                        \item \textbf{A Spectral Viewpoint on Continual Relation Extraction}
-                        \item \textbf{Transitioning Representations between Languages for Cross-lingual Event Detection via Langevin Dynamics}
-                    \end{itemize}
+                \item Research on multilingual and continual information extraction (two EMNLP 2023 Findings papers).
+            \end{highlights}
+        \end{onecolentry}
+
+    \section{Awards \& Service}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{Lokey Award} (2024--25), University of Oregon: for top graduate students in science fields.
+                \item \textbf{Conference Reviewer}: ACL ARR 2023, 2024, 2025.
+                \item \textbf{First Place}, BKAI-NAVER Challenge 2022: intent detection and slot filling for smart-home systems.
             \end{highlights}
         \end{onecolentry}
 
@@ -306,34 +317,44 @@
         \vspace{0.10 cm}
         \begin{onecolentry}
             \begin{highlights}
-                \item \textbf{Unsloth (\href{https://github.com/unslothai/unsloth/pull/238}{PR \#238})}: Engineered a highly optimized rotary embedding (RoPE) kernel using OpenAI Triton.
-                \begin{itemize}
-                    \item Redesigned memory access patterns to significantly improve throughput for LLM inference and training.
-                \end{itemize}
+                \item \textbf{Unsloth (\href{https://github.com/unslothai/unsloth/pull/238}{PR \#238})}: Triton RoPE kernel with redesigned memory access, improving throughput for LLM training and inference.
             \end{highlights}
         \end{onecolentry}
 
     \section{Projects}
 
         \begin{twocolentry}{
-            \textit{PyTorch, NCCL, Distributed Systems}
+            \textit{Triton, MLIR, PTX}
         }
-            \textbf{Custom 5D Parallel LLM Training Engine}
+            \textbf{Triton Compiler Deep Dive: Matmul, Pass by Pass}
         \end{twocolentry}
 
         \vspace{0.10 cm}
         \begin{onecolentry}
             \begin{highlights}
-                \item Engineered a Megatron-style distributed LLM trainer from scratch, implementing Data (DP), Tensor (TP), and Pipeline Parallelism (PP) with micro-batch scheduling and zero-bubble gradient routing.
-                \item Architected a topology-aware Context Parallelism (CP) backend, combining DeepSpeed Ulysses for intra-node NVLink saturation and Zigzag Ring Attention for inter-node scaling.
-                \item Implemented Expert Parallelism (EP) for Mixture-of-Experts (MoE) architectures, utilizing custom autograd wrappers and \texttt{all\_to\_all} collectives for token dispatch and dynamic capacity-factor load balancing.
+                \item Traced a matmul kernel through Triton's full pipeline (TTIR $\rightarrow$ TTGIR $\rightarrow$ LLVM IR $\rightarrow$ PTX), documenting what each key pass (coalescing, accelerate-matmul, layout-conversion removal, pipelining) changes and why, including layout encodings and TMA/WGMMA lowering.
             \end{highlights}
         \end{onecolentry}
 
         \vspace{0.2 cm}
 
         \begin{twocolentry}{
-            \textit{CUDA, Triton, Cutlass CuTe}
+            \textit{C++, MLIR, LLVM}
+        }
+            \textbf{MLIR Dialect and Lowering Pipeline}
+        \end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Built a custom MLIR dialect (ODS/TableGen) with rewrite patterns, a dialect-conversion lowering pass and a dataflow analysis, tested with lit/FileCheck; plus an out-of-tree LLVM pass in C++.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            \textit{CUDA, Cutlass CuTe}
         }
             \textbf{High-Performance GPU Kernel Suite}
         \end{twocolentry}
@@ -341,8 +362,7 @@
         \vspace{0.10 cm}
         \begin{onecolentry}
             \begin{highlights}
-                \item Engineered custom GEMM and FlashAttention kernels from scratch using plain CUDA and Cutlass CuTe, progressively optimizing memory access, coalescing, and multi-level tiling to outperform cuBLAS.
-                \item Utilized advanced NVIDIA Hopper hardware features, including Tensor Memory Accelerator (TMA), WGMMA instructions, asynchronous pipelining, and warp specialization.
+                \item GEMM (\href{https://github.com/HuyNguyen-hust/gemm-101}{gemm-101}, \href{https://github.com/HuyNguyen-hust/hopper-gemm-101}{hopper-gemm-101}) and FlashAttention (\href{https://github.com/HuyNguyen-hust/flash-attn-101}{flash-attn-101}, \href{https://github.com/HuyNguyen-hust/cute-flash-attn-101}{cute-flash-attn-101}) kernels from scratch in CUDA and Cutlass CuTe, outperforming cuBLAS, using Hopper TMA, WGMMA, asynchronous pipelining and warp specialization.
             \end{highlights}
         \end{onecolentry}
 
@@ -358,13 +378,22 @@
 
         \begin{onecolentry}
             \begin{highlights}
-                \item Introduced Vistral-7B-chat, a SOTA conversational Large Language Model for Vietnamese. Outperforms ChatGPT and Gemini in Vietnamese benchmarks. Achieved over 100,000 downloads.
+                \item SOTA conversational LLM for Vietnamese, outperforming ChatGPT and Gemini on Vietnamese benchmarks; 100,000+ downloads.
             \end{highlights}
         \end{onecolentry}
 
+
+
     \section{Publications}
 
-\begin{samepage}
+% samepage removed
+    \begin{twocolentry}{\href{https://arxiv.org/abs/2611.31638}{Arxiv 2026}}
+        \textbf{Wavefront: Low-Rank Drafting with Parallel Causal Refinement for Speculative Decoding} \\
+        \mbox{\textbf{\textit{Huy Huu Nguyen}}}, \mbox{Xin Huang}
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+
     \begin{twocolentry}{EMNLP 2026}
         \textbf{CRISP: Cliff-awaRe Input-adaptive Sparse Prefilling with Structural-Mass-Motivated Routing} \\
         \mbox{\textbf{\textit{Huy Huu Nguyen}}}, \mbox{Chien Van Nguyen}, \mbox{Franck Dernoncourt}, \mbox{Ryan A. Rossi}, \mbox{Linh Ngo Van}, \mbox{Jieyang Chen}, \mbox{Thien Huu Nguyen}
@@ -411,41 +440,6 @@
         \textbf{Transitioning Representations between Languages for Cross-lingual Event Detection via Langevin Dynamics} \\
         \mbox{Chien Nguyen}, \mbox{\textbf{\textit{Huy Nguyen}}}, \mbox{Franck Dernoncourt}, \mbox{Thien Nguyen}
     \end{twocolentry}
-\end{samepage}
-
-    \section{Academic Service}
-    \textbf{Conference Reviewer}: ACL ARR 2023, ACL ARR 2024, ACL ARR 2025
-
-    \section{Awards}
-
-        \begin{twocolentry}{Academic Excellence}
-            \textbf{Prestigious Recognition}
-        \end{twocolentry}
-
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Lokey Award (2024-25)
-                \begin{itemize}
-                    \item Prestigious award from the Department of Computer Science, University of Oregon.
-                    \item Granted to top graduate students in science fields.
-                    \item Funded by Mr. Lorry I. Lokey, allocated by UO Division of Graduate Studies.
-                \end{itemize}
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{AI Competitions}
-            \textbf{First Place Award}
-        \end{twocolentry}
-
-        \begin{onecolentry}
-            \begin{highlights}
-                \item BKAI-NAVER Challenge 2022 (May 2022)
-                \begin{itemize}
-                    \item Task: Intent Detection and Slot Filling for smarthome systems.
-                \end{itemize}
-            \end{highlights}
-        \end{onecolentry}
+% end samepage removed
 
 \end{document}
